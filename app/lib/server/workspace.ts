@@ -4,7 +4,7 @@ import {
   productSubdirs,
   type ProductSubdirs,
   workspaceDir,
-  workspaceRoot,
+  getWorkspaceRoot,
 } from "./paths";
 import type { ProductMeta, WorkspaceMeta } from "../types";
 
@@ -139,7 +139,7 @@ export async function setProductTitle(
 
 export async function listWorkspaceIds(): Promise<string[]> {
   try {
-    const entries = await fs.readdir(workspaceRoot, { withFileTypes: true });
+    const entries = await fs.readdir(getWorkspaceRoot(), { withFileTypes: true });
     return entries
       .filter((e) => e.isDirectory() && !e.name.startsWith("."))
       .map((e) => e.name);

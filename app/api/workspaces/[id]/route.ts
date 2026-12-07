@@ -26,6 +26,7 @@ export async function DELETE(
 ) {
   const { id } = await ctx.params;
   try {
+    // workspaceDir() rejects ids like ".." that would point outside the storage folder.
     await fs.rm(workspaceDir(id), { recursive: true, force: true });
     return NextResponse.json({ ok: true });
   } catch (error) {

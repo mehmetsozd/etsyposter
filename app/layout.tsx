@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { StorageGate } from "./components/StorageGate";
 
 export const metadata: Metadata = {
   title: "Etsy Poster Studio",
@@ -13,7 +14,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="tr" className="h-full antialiased">
-      <body className="min-h-full bg-[#f6f5f1] text-slate-900">{children}</body>
+      <body className="min-h-full bg-[#f6f5f1] text-slate-900">
+        {children}
+        <StorageGate />
+      </body>
     </html>
   );
 }

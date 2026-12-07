@@ -14,7 +14,7 @@ import {
   upscaleWorkspace,
   type UpscaleProductInput,
 } from "../../../lib/server/upscale";
-import { toPublicUrl } from "../../../lib/server/paths";
+import { productSubdirs, toPublicUrl } from "../../../lib/server/paths";
 import type {
   ImageMeta,
   Orientation,
@@ -193,17 +193,13 @@ async function handleRerun(payload: RerunPayload) {
       : new Set(meta.products.map((p) => p.id));
 
   const productInputs: UpscaleProductInput[] = [];
-  const workspaceRootDir = path.join(process.cwd(), "public", "workspace");
 
   for (const product of meta.products) {
     if (!productIds.has(product.id)) continue;
     const images: UpscaleProductInput["images"] = [];
     for (const img of product.images) {
       const originalPath = path.join(
-        workspaceRootDir,
-        meta.id,
-        product.id,
-        "original",
+        productSubdirs(meta.id, product.id).original,
         img.filename
       );
       if (!(await fileExists(originalPath))) {

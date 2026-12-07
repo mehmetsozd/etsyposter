@@ -27,7 +27,7 @@ Windows 10 / 11 + Adobe Photoshop üzerinde çalışır.
 
 `C:\etsyposter-main` klasöründeki **`KURULUM_REHBERI.html`** dosyasına çift tıkla ve adımları sırayla izle.
 
-Kısaca: **`BASLAT.bat`**'a çift tıklarsın; ilk açılışta Node.js'i, paketleri ve ayar dosyasını kendisi kurar, paneli Google Chrome'da açar. Sonra rehber Etsy, OpenAI ve Photoshop ayarlarını adım adım anlatır.
+Kısaca: **`BASLAT.bat`**'a çift tıklarsın; ilk açılışta Node.js'i, paketleri ve ayar dosyasını kendisi kurar, paneli Google Chrome'da açar. Panel ilk açılışta **ürünlerin kaydedileceği klasörü** sorar (boş alanı bol bir disk seç, ör. `D:\PosterStudio`). Sonra rehber Etsy, OpenAI ve Photoshop ayarlarını adım adım anlatır.
 
 ---
 
@@ -38,7 +38,7 @@ Kısaca: **`BASLAT.bat`**'a çift tıklarsın; ilk açılışta Node.js'i, paket
 
 ## Güncellemeler
 
-Yeni sürüm yayınlandığında panelde sol menüde **Ayarlar**'ın yanında **Yeni** etiketi çıkar. **Ayarlar → Güncelleme → Güncellemeyi al** ile yalnızca değişen dosyalar indirilir ve panel kendini yeniden başlatır. Ayarların, ürünlerin ve sabit görsellerin korunur. Tekrar zip indirmen gerekmez.
+Yeni sürüm yayınlandığında panelde sol menüde **Ayarlar**'ın yanında **Yeni** etiketi çıkar. **Ayarlar → Güncelleme → Güncellemeyi al** ile yalnızca değişen dosyalar indirilir ve panel kendini yeniden başlatır. Ayarların, kayıt klasöründeki ürünlerin ve sabit görsellerin korunur. Tekrar zip indirmen gerekmez.
 
 ---
 

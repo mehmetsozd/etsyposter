@@ -2,6 +2,7 @@
 
 import { Sidebar } from "../components/Sidebar";
 import { UpdateSection } from "../components/UpdateSection";
+import { StorageSection } from "../components/StorageSection";
 import { useCallback, useEffect, useState } from "react";
 import { EtsyStaticMockupsSection } from "../components/EtsyStaticMockupsSection";
 import { EtsyListingConfigSection } from "../components/EtsyListingConfigSection";
@@ -463,6 +464,8 @@ export default function AyarlarPage() {
         </section>
 
         <UpdateSection />
+
+        <StorageSection onToast={showToast} />
 
         <EnvSettingsSection
           title="API Anahtarları"

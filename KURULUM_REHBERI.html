@@ -164,7 +164,8 @@
             <li>Paneli başlatır ve <b>Google Chrome'da</b> <code>http://localhost:3000</code> sekmesini açar (Chrome yoksa varsayılan tarayıcıda).</li>
           </ul>
         </li>
-        <li>Chrome'da panel açıldıysa bu adım tamam. Bir sonraki açılışlarda bu işlemler atlanır, panel birkaç saniyede açılır.</li>
+        <li>Panel ilk açıldığında <b>“Dosyalar nereye kaydedilsin?”</b> diye sorar. Yüklediğin görseller ve tüm çıktılar (upscale, export, mockup, video) yalnızca bu klasöre kaydedilir ve çok yer kaplar: önerilen listeden <b>boş alanı en çok olan diski</b> seç (ör. <code>D:\PosterStudio</code>) → <b>Bu klasörü kullan</b>.</li>
+        <li>Bir sonraki açılışlarda bu işlemler atlanır, panel birkaç saniyede açılır.</li>
       </ol>
       <div class="warn"><b>Node.js otomatik kurulamazsa</b> pencere bunu söyler, Node.js indirme sayfasını ve bu rehberin <a href="#node-elle">Node.js'i elle kur</a> bölümünü kendiliğinden açar. O bölümdeki adımları yapıp <code>BASLAT.bat</code>'a tekrar çift tıkla.</div>
     </section>
@@ -319,7 +320,7 @@
         <li><b>Ayarlar → Güncelleme</b> bölümünde neyin değiştiğini görürsün → <b>Güncellemeyi al</b>.</li>
         <li>Panel yalnızca <b>değişen dosyaları</b> indirir, kendini yeniden başlatır ve gerekiyorsa yeniden derler. Sayfa hazır olunca kendiliğinden yenilenir. Siyah <code>BASLAT.bat</code> penceresini bu sırada kapatma.</li>
       </ol>
-      <div class="note"><b>Korunanlar:</b> ayarların (<code>.env.local</code>), ürünlerin (<code>public\workspace</code>), sabit görseller, <code>data</code> ve <code>video_mockups</code> güncellemede asla silinmez veya değiştirilmez.</div>
+      <div class="note"><b>Korunanlar:</b> ayarların (<code>.env.local</code>), seçtiğin kayıt klasöründeki ürünlerin, sabit görseller, <code>data</code> ve <code>video_mockups</code> güncellemede asla silinmez veya değiştirilmez.</div>
       <div class="warn">Üretim kuyruğu çalışırken güncelleme başlatılamaz; kuyruk bitince tekrar dene. İlk kurulum GitHub'daki “Download ZIP” ile yapıldıysa ilk güncellemede bir kereliğine tam sürüm iner, sonrakiler sadece değişen dosyalardır.</div>
     </section>
 
@@ -338,6 +339,7 @@
         <tr><td>Video oluşmuyor</td><td><code>SAVE_VIDEO</code> action'ının <code>data\video-temp</code> klasörüne render ettiğinden emin ol.</td></tr>
         <tr><td>Etsy “invalid redirect_uri”</td><td>Etsy uygulamasındaki Callback URL ile Ayarlar'daki Callback URL birebir aynı olmalı.</td></tr>
         <tr><td>“OPENAI_API_KEY ayarlı değil”</td><td>Ayarlar → API Anahtarları'na anahtarı gir ya da Ayarlar → AI İçerik Üretimi'ni kapat.</td></tr>
+        <tr><td>Ürünler görünmüyor / yükleme hata veriyor</td><td>Kayıt klasörü harici bir diskteyse disk takılı mı kontrol et. Ayarlar → <b>Kayıt Klasörü</b>'nden klasörü görebilir ve değiştirebilirsin.</td></tr>
         <tr><td>Güncellemeden sonra panel açılmıyor</td><td>Siyah penceredeki mesajı oku. Pencereyi kapatıp <code>BASLAT.bat</code>'a tekrar çift tıkla; eksik kalan derleme kendiliğinden tamamlanır.</td></tr>
         <tr><td>Sunucu yeniden başlayınca iş “yarıda kaldı”</td><td>Kuyrukta o satırdaki <b>Tekrar dene</b>'ye bas; kaldığı adımdan devam eder.</td></tr>
       </table>

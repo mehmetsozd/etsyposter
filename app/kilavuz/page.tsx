@@ -208,6 +208,7 @@ const SECTIONS: GuideSection[] = [
     body: (
       <Steps
         items={[
+          <><b>Kayıt Klasörü</b>: ürünlerin ve tüm çıktıların kaydedildiği yer (ilk açılışta seçilir). <b>Değiştir</b> ile başka bir diske geçebilirsin; mevcut ürünler istersen yeni klasöre taşınır.</>,
           <><b>API Anahtarları</b>: Etsy keystring / shared secret, callback URL, OpenAI anahtarı. Gizli değerler kaydedildikten sonra gösterilmez, yalnızca &quot;Kayıtlı&quot; yazar.</>,
           <><b>AI İçerik Üretimi</b>: otomatik title / açıklama / tag / alt text üretimini aç-kapa.</>,
           <><b>Listing Yapılandırması</b>: kargo profili, iade politikası, hazırlık süresi, malzemeler, adet ve sabit açıklama.</>,

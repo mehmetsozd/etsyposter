@@ -162,15 +162,21 @@ export async function writeSettings(
 
   if (Object.keys(safeUpdates).length === 0) return readSettings();
 
+  await writeEnvValues(safeUpdates as Record<string, string>);
+  return readSettings();
+}
+
+/**
+ * Low-level: persists keys to .env.local and the running process without the
+ * settings whitelist. For server code that validates its own values (e.g. the
+ * storage folder, which needs checks and a data move before it may change).
+ */
+export async function writeEnvValues(updates: Record<string, string>): Promise<void> {
   let content = await readEnvFile();
-  for (const [key, value] of Object.entries(safeUpdates) as [
-    SettableKey,
-    string,
-  ][]) {
+  for (const [key, value] of Object.entries(updates)) {
     content = upsertLine(content, key, value);
     process.env[key] = value;
   }
   if (!content.endsWith("\n")) content += "\n";
   await fs.writeFile(ENV_PATH, content, "utf8");
-  return readSettings();
 }

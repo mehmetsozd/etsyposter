@@ -4,9 +4,9 @@ import { promisify } from "node:util";
 import path from "node:path";
 import fs from "node:fs/promises";
 import {
+  getWorkspaceRoot,
   productDir,
   workspaceDir,
-  workspaceRoot,
 } from "../../lib/server/paths";
 
 const execFileAsync = promisify(execFile);
@@ -40,12 +40,17 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  const target = body.productId
-    ? productDir(body.workspaceId, body.productId)
-    : workspaceDir(body.workspaceId);
+  let target: string;
+  try {
+    target = body.productId
+      ? productDir(body.workspaceId, body.productId)
+      : workspaceDir(body.workspaceId);
+  } catch {
+    return NextResponse.json({ error: "Geçersiz klasör yolu" }, { status: 400 });
+  }
 
   const resolvedTarget = path.resolve(target);
-  const resolvedRoot = path.resolve(workspaceRoot);
+  const resolvedRoot = path.resolve(getWorkspaceRoot());
   if (
     resolvedTarget !== resolvedRoot &&
     !resolvedTarget.startsWith(resolvedRoot + path.sep)

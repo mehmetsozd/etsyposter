@@ -24,7 +24,14 @@ export async function servePublicFile(
   publicSubdir: string,
   segments: string[]
 ): Promise<Response> {
-  const base = path.join(projectRoot, "public", publicSubdir);
+  return serveFileFrom(path.join(projectRoot, "public", publicSubdir), segments);
+}
+
+/** Serves a file below `base` (used for the user-chosen storage folder too). */
+export async function serveFileFrom(
+  base: string,
+  segments: string[]
+): Promise<Response> {
   const target = path.resolve(base, ...segments.map((s) => decodeURIComponent(s)));
   if (target !== base && !target.startsWith(base + path.sep)) {
     return new Response("Not found", { status: 404 });
